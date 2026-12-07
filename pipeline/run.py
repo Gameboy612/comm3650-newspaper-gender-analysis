@@ -19,7 +19,7 @@ from pathlib import Path
 from . import code as coder
 from . import evaluate as ev
 from . import extract, labels, layout, pagecode, screen, segment
-from .config import CROPS, ROOT, WORK, Ledger
+from .config import CROPS, ROOT, WORK, Ledger, ads_file
 
 RAW = ROOT / "corpus" / "raw"
 TITLES = ROOT / "corpus" / "titles.csv"
@@ -208,7 +208,7 @@ def cmd_code(args) -> None:
     print(f"code: {len(out)} rows -> {WORK / 'coded.jsonl'}  {ledger.summary()}")
 
 
-PAGE_ADS = WORK / "page_ads.jsonl"
+PAGE_ADS = ads_file()
 PAGES_DONE = WORK / "pages_coded.jsonl"
 
 

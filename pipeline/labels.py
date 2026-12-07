@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .config import CROPS, WORK
+from .config import CROPS, WORK, ads_file
 
 LABEL_DIR = WORK / "labels"
 CROPS_OUT = LABEL_DIR / "crops"
@@ -56,7 +56,7 @@ def _crop_ad(row: dict, out: Path, dpi: int = 150) -> bool:
 
 
 def export(n: int = 100, seed: int = 7, blind: bool = True) -> Path:
-    rows = [json.loads(l) for l in (WORK / "page_ads.jsonl").read_text().splitlines() if l.strip()]
+    rows = [json.loads(l) for l in ads_file().read_text().splitlines() if l.strip()]
     if not rows:
         raise SystemExit("page_ads.jsonl is empty - run `pipeline.run pages` first")
 
@@ -214,7 +214,7 @@ def export_verification(n: int = 100, seed: int = 23,
     written alongside so proportions can be reweighted if needed.
     """
     pack = pack or (WORK / "labels_verify100")
-    rows = [json.loads(l) for l in (WORK / "page_ads.jsonl").read_text().splitlines() if l.strip()]
+    rows = [json.loads(l) for l in ads_file().read_text().splitlines() if l.strip()]
     if not rows:
         raise SystemExit("page_ads.jsonl is empty")
 

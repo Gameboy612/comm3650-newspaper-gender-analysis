@@ -29,6 +29,20 @@ WORK = ROOT / "corpus" / "work"
 CROPS = WORK / "crops"
 
 
+def ads_file() -> Path:
+    """The coded advertisements. `page_ads_v2.jsonl` carries the strict role re-code
+    (see scripts/recode_roles.py) and is preferred; the original is the fallback."""
+    v2 = WORK / "page_ads_v2.jsonl"
+    return v2 if v2.exists() else WORK / "page_ads.jsonl"
+
+
+def load_ads() -> list[dict]:
+    p = ads_file()
+    if not p.exists():
+        raise SystemExit(f"no coded advertisements: expected {p}")
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+
+
 def load_env(path: Path | str | None = None) -> dict[str, str]:
     """Minimal .env reader: KEY=VALUE, # comments, optional quotes."""
     p = Path(path) if path else ROOT / ".env"

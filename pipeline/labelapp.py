@@ -60,7 +60,7 @@ def load_pack(pack: Path) -> None:
                 labels[r["id"]] = r
     STATE["labels"] = labels
 
-    ads_path = WORK / "page_ads.jsonl"
+    ads_path = ads_file()
     ads = {}
     if ads_path.exists():
         for line in ads_path.read_text(encoding="utf-8").splitlines():

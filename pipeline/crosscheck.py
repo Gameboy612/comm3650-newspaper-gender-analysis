@@ -52,7 +52,7 @@ def _kappa(a: list[str], b: list[str]) -> float:
 
 def match(min_iou: float = 0.45) -> dict:
     old = {(r["file"], r["page"], r["id"]): r for r in _load(WORK / "page_ads_ONEPASS.jsonl")}
-    new = _load(WORK / "page_ads.jsonl")
+    new = _load(ads_file())
     human = {}
     for r in _load(LABELS / "labels_progress_ONEPASS_archive.jsonl"):
         human[r["id"]] = r                       # last write wins
