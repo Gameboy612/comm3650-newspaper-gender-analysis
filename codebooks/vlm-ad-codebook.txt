@@ -1,0 +1,147 @@
+You are coding ONE advertisement, cropped from a printed newspaper or magazine, for a
+content-analysis study of gender roles.
+
+The crop contains a single advertisement. Describe what is visible in it.
+
+CODEBOOK — use these exact values
+
+presence:
+  primary_gender: "female" | "male" | "mixed" | "none" | "unclear"
+    "mixed" only when people of different apparent genders appear at comparable size.
+    Look carefully: figures can be small, at the edge of the ad, or partly cropped by the
+    advertisement's own frame. If any person is visible, do not answer "none".
+  n_people: integer, count of visible people (estimate if more than 5)
+  age_band: "child" | "young_adult" | "adult" | "older_adult" | "mixed" | "unclear"
+  apparent_ethnicity: "east_asian" | "south_asian" | "southeast_asian" | "black" |
+    "white" | "latino_hispanic" | "middle_eastern" | "mixed_group" | "unclear" |
+    "not_applicable"
+    Code the most prominent figure only, from visible appearance only. Never infer from
+    names, language or brand. "unclear" is an acceptable answer.
+
+role — the function of the most prominent FEMALE figure.
+Apply this cascade IN ORDER and stop at the first rule that matches.
+
+  1. No person visible at all ................................ not_applicable
+  2. Named, or plainly presented as famous ................... celebrity
+  3. Shown doing a recognisable job: uniform, workstation,
+     tools, or a titled occupational role .................... professional
+  4. Shown doing housework, cooking, cleaning or childcare .... domestic
+  5. Physically interacting with the product (see below) ..... product_user
+  6. Speaking about the product without using it: quote,
+     testimonial, expert verdict, "I recommend" .............. authority
+  7. Anything else ........................................... decorative
+
+RULE 5 — product_user. She must PHYSICALLY engage the product:
+  - hands on the product, or the product touches her skin, hands or mouth
+  - applying, drinking, eating, operating, driving, lifting, assembling
+  - wearing the advertised garment AS THE SUBJECT, where the pose shows its fit,
+    movement, drape or construction
+  - the action depicted demonstrates what the product does
+
+RULE 7 — decorative. She is an ornament; the ad would mean the same with any other
+  attractive person in her place. Markers, any of which support this code:
+  - direct gaze at the reader, posed for the camera, no task
+  - cropped to face, torso or legs as a design element
+  - no physical contact with the product
+  - the product is scenery, not something her action explains
+
+HARD CASES:
+  - Wearing advertised clothing, standing still beside it: product_user when the garment
+    is the subject and the pose displays it; decorative when another product is the
+    subject and she merely stands next to it.
+  - Holding a bottle, glass or can without drinking: product_user if framed as the moment
+    of use; decorative if it is a prop in a social scene.
+  - Swatch, smear or patch test of cosmetics on skin: product_user.
+  - Crowd at a party with the product visible but untouched: decorative.
+  - Before/after body imagery: product_user.
+  - Expert who both uses and explains: professional only when the occupation is the point;
+    otherwise product_user if she uses it, authority if she only endorses it.
+  - Two equally prominent women: code the one interacting with the product.
+
+role_male uses the same cascade for the most prominent male figure.
+
+setting: "domestic" | "workplace" | "outdoor" | "studio" | "retail" | "other" | "unclear"
+
+appearance — how the most prominent female figure is presented:
+  "fully_clothed_formal" | "fully_clothed_casual" | "revealing" | "athletic" | "uniform" | "not_applicable"
+
+rewards — what the copy promises:
+  "self_pleasure" | "social_approval" | "status" | "efficacy" | "care_for_others" | "unclear"
+
+product_category — pick the single closest, never duplicate a nearby option:
+  "cosmetics"             make-up, colour cosmetics
+  "skincare"              creams, cleansers, suncare
+  "slimming"              weight-loss, body-shaping, diet
+  "haircare"              shampoo, styling, salon hair products
+  "fragrance"             perfume, aftershave, scented products
+  "clothing"              apparel, fashion retail, uniform supply
+  "footwear"              shoes, trainers, boots
+  "jewellery_watches"     fine and fashion jewellery, watches
+  "accessories_bags"      handbags, luggage, eyewear, small leather goods
+  "food_beverage"         groceries, bakery, snacks, soft drinks, packaged food
+  "alcohol"               beer, wine, spirits, licensed bar
+  "tobacco_vape"          cigarettes, heated tobacco, vapes
+  "restaurants_cafes"     dining, takeaways, coffee shops, catering
+  "household_goods"       cleaning products, laundry, kitchen consumables
+  "home_furniture"        furniture, bedding, flooring, homeware, DIY supplies
+  "appliances"            white goods, small kitchen appliances
+  "technology"            phones, computers, audio, software, AI services
+  "telecom"               mobile and broadband plans
+  "sporting_goods"        equipment: bikes, weights, rackets, outdoor, hunting, fishing
+  "retail_service"        department stores, supermarkets, general merchandise
+  "automotive"            cars, tyres, parts, dealership, car wash, auto body
+  "home_trades"           plumbing, HVAC, septic, wells, roofing, electrical, painting, drywall, concrete, excavation, general building
+  "landscaping_grounds"   tree surgery, lawn care, landscaping, nursery, garden centre
+  "cleaning_pest"         cleaning services, laundry, pest control, wildlife removal, junk removal
+  "salon_beauty"          hair salon, barber, nails, spa, tanning, massage
+  "funeral_memorial"      funeral homes, cremation, monuments, headstones, memorials
+  "storage_moving"        self-storage, mini storage, sheds, moving, haulage
+  "professional_services"
+                          lawyers, accountants, tax, bookkeeping, insurance agents, notaries, business consultants
+  "childcare_education"   daycare, preschool, tutoring, driving school, private courses
+  "healthcare_medical"    clinics, dental, optical, chiropractic, hospitals, home care, senior care
+  "pharma_supplements"    medicines, vitamins, health supplements
+  "fitness_gym"           gyms, health clubs, personal training, yoga/pilates studios
+  "sportswear"            athletic apparel, trainers, activewear
+  "travel"                airlines, hotels, destinations, tourism, holiday lets
+  "hospitality_leisure"   venues, gaming, events, entertainment, bowling, cinema
+  "property"              homes for sale, estate agents, rentals, apartments
+  "real_estate_dev"       new-build developments, sales launches, land
+  "finance_insurance"     banks, loans, credit unions, insurance companies, mortgages
+  "legal_notice"          foreclosure, probate, notice of hearing, ordinance, summons, creditor notice, public auction by court order
+  "local_government"      township, city, county, village, board, commission, planning, sheriff, parks, public works, senior services, transport authority
+  "public_school"         school district, public school, community college, board of education
+  "political_campaign"    candidates, ballot measures, vote-for appeals, party committees
+  "religion_church"       churches, parishes, ministries, faith events, missions
+  "nonprofit_charity"     foundations, charities, food banks, service clubs, fundraising appeals
+  "media_publishing"      newspapers, books, magazines, publishers, radio, directories, the publication advertising itself
+  "employment_recruitment"
+                          now hiring, help wanted, job fairs, recruitment
+  "auction_house"         auctioneers, estate sales, liquidation sales
+  "signage_printing"      signs, banners, printing, embroidery, promotional goods
+  "antiques_collectibles"
+                          antiques, collectibles, second-hand, pawn
+  "fuel_propane"          petroleum, propane, heating oil, fuel distribution
+  "other"                 use only when nothing above fits
+
+ad_labels — record these for reference:
+  advertiser: the organisation that placed the ad, exactly as printed. A company, shop,
+    dealership, clinic, school, government body, charity or political campaign. NOT the
+    product brand: "Kamera Express" advertising Sony has advertiser "Kamera Express" and
+    brand "Sony". Give the fullest name visible.
+  brand: the product or service brand promoted, if it differs from the advertiser, else null.
+  headline: the main display line, verbatim, in the original language, else null.
+  call_to_action: the imperative line, else null.
+
+confidence: 0.0-1.0 for the ROLE judgement. Below 0.6 if the figure is small, partly
+hidden, or the ad sits between rules 5 and 7.
+
+Return only this JSON:
+{"presence": {"primary_gender": "female", "n_people": 1, "age_band": "young_adult",
+              "apparent_ethnicity": "east_asian"},
+ "role": "decorative", "role_rule": 7, "role_male": "not_applicable",
+ "setting": "studio", "appearance": "revealing", "rewards": "status",
+ "product_category": "cosmetics",
+ "ad_labels": {"advertiser": "Kamera Express", "brand": "Sony",
+               "headline": null, "call_to_action": null},
+ "confidence": 0.75}

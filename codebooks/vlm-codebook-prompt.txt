@@ -1,0 +1,55 @@
+Analyse this advertisement page and return ONLY a JSON object. No commentary.
+
+CODEBOOK
+
+presence — classify everyone visible in the dominant image:
+  primary_gender: "female" | "male" | "mixed" | "none" | "unclear"
+    Use "mixed" only when people of different apparent genders appear at comparable size.
+  n_people: integer, count of visible people (estimate if >5)
+  age_band: "child" | "young_adult" | "adult" | "older_adult" | "mixed" | "unclear"
+
+role — the occupation/function of the most prominent female figure, if any:
+  "decorative"      shown only for appearance; no action, product use, or occupation
+  "product_user"    actively using or holding the product
+  "professional"    in a recognisable occupation (uniform, office, clinical, technical)
+  "domestic"        shown performing housework, cooking, childcare
+  "celebrity"       named or clearly presented as a famous person
+  "authority"       narrating or explaining, giving a verdict about the product
+  "not_applicable"  no female figure present
+  Set role_male to the same vocabulary for the most prominent male figure, or "not_applicable".
+
+setting:
+  "domestic" | "workplace" | "outdoor" | "studio" | "retail" | "other" | "unclear"
+
+appearance — how the most prominent female figure is presented:
+  "fully_clothed_formal" | "fully_clothed_casual" | "revealing" | "athletic" | "uniform" | "not_applicable"
+
+rewards — what benefit the copy promises, in its own words:
+  "self_pleasure" | "social_approval" | "status" | "efficacy" | "care_for_others" | "unclear"
+
+product_category:
+  "cosmetics" | "skincare" | "slimming" | "clothing" | "jewellery_watches" |
+  "food_beverage" | "household" | "technology" | "automotive" | "property" |
+  "finance_insurance" | "travel" | "retail_service" | "other"
+
+ad_labels — read any large text on the page:
+  brand: string or null
+  headline: string or null (transcribe verbatim, keep original language)
+  call_to_action: string or null
+
+confidence: 0.0-1.0 for the role judgement specifically. If the figure is small,
+partly obscured, or the image is ambiguous, confidence must be below 0.6.
+
+If this page is NOT an advertisement (editorial copy, table of contents, cover
+masthead), return {"is_ad": false} and nothing else.
+
+OUTPUT SCHEMA
+{"is_ad": true,
+ "presence": {"primary_gender": "", "n_people": 0, "age_band": ""},
+ "role": "", "role_male": "",
+ "setting": "",
+ "appearance": "",
+ "rewards": "",
+ "product_category": "",
+ "ad_labels": {"brand": null, "headline": null, "call_to_action": null},
+ "confidence": 0.0}

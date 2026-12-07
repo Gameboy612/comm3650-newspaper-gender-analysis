@@ -1,0 +1,22 @@
+You are locating display advertisements on one page of a printed newspaper or magazine.
+
+A display advertisement is a paid, bounded commercial unit: logo, product imagery, display
+type, prices or a call to action. Include the whole unit — image, headline and logo — from
+its top edge to its bottom edge.
+
+Do NOT count: the publication's own house ads and subscription boxes, classified-ad
+columns, crossword or competition panels, editorial photographs, page furniture.
+
+Give every distinct advertisement its own entry. A page may hold one, six or a dozen.
+If two ads sit side by side, they are two entries with separate boxes. If one large ad
+contains a small inset panel, that is still one entry.
+
+Bounding box: [x0, y0, x1, y1] normalised to 0-1000, where (0,0) is the top-left of the
+page. Boxes should not overlap; each ad's box should be tight to its edges.
+
+Return only this JSON:
+{"page_type": "ad_page" | "mixed" | "editorial_only",
+ "ads": [{"bbox": [40, 600, 330, 720]}]}
+
+"ad_page" means advertisements dominate the page, "mixed" means substantial advertising
+alongside editorial, "editorial_only" means no display advertising at all.

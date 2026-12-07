@@ -1,0 +1,27 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.uv-cache/
+
+# raw corpus: 1.4 GB of newspaper PDFs, retrieved from archive.org
+corpus/raw/
+corpus/raw_klm/
+corpus/raw_unbalanced/
+
+# large intermediates that are cheap to regenerate
+corpus/work/pages.jsonl
+corpus/work/screened.jsonl
+corpus/work/regions.jsonl
+corpus/work/crops/
+corpus/work/reddit_posts_PRODUCTSUBS.jsonl
+corpus/work/labels_verify100/crops/
+corpus/work_unbalanced/
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
